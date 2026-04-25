@@ -1,0 +1,15 @@
+
+
+   ---- Transcoding 'C:\Users\ananda.karanth\Desktop\AOP REVG\SVN\Release package\To TI\3 - Fabrication G\GerberNCdrills\PROC091G-RoundHoles.TXT' ----   Thu Sep 02 18:11:03 2021
+
+T10  --> T5
+T11  --> T10
+T12  --> T11
+T13  --> T12
+-----------------------------------------------------------------
+
+
+   ---- Transcoding 'C:\Users\ananda.karanth\Desktop\AOP REVG\SVN\Release package\To TI\3 - Fabrication G\GerberNCdrills\PROC091G-SlotHoles.TXT' ----   Thu Sep 02 18:11:03 2021
+
+T5   --> T13
+-----------------------------------------------------------------

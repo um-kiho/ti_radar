@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?fileVersion 4.0.0?><cproject storage_type_id="org.eclipse.cdt.core.XmlProjectDescriptionStorage">
+    <storageModule moduleId="org.eclipse.cdt.core.settings">
+        <cconfiguration id="com.ti.ccstudio.buildDefinitions.C6000.Debug.1000000001">
+            <storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="com.ti.ccstudio.buildDefinitions.C6000.Debug.1000000001" moduleId="org.eclipse.cdt.core.settings" name="Debug">
+                <externalSettings/>
+                <extensions>
+                    <extension id="com.ti.ccstudio.binaryparser.CoffParser" point="org.eclipse.cdt.core.BinaryParser"/>
+                    <extension id="org.eclipse.cdt.core.GmakeErrorParser" point="com.ti.ccs.project.ErrorParser"/>
+                    <extension id="com.ti.ccs.errorparser.CompilerErrorParser_TI" point="com.ti.ccs.project.ErrorParser"/>
+                    <extension id="com.ti.ccstudio.errorparser.CoffErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+                    <extension id="com.ti.ccstudio.errorparser.LinkErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+                    <extension id="com.ti.ccstudio.errorparser.AsmErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+                </extensions>
+            </storageModule>
+            <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+                <configuration artifactExtension="out" artifactName="${ProjName}" buildProperties="" id="com.ti.ccstudio.buildDefinitions.C6000.Debug.1000000001" name="Debug" parent="com.ti.ccstudio.buildDefinitions.C6000.Debug">
+                    <folderInfo id="com.ti.ccstudio.buildDefinitions.C6000.Debug.1000000001." name="/" resourcePath="">
+                        <toolChain id="com.ti.ccstudio.buildDefinitions.C6000_7.4.exe.DebugToolchain.1000000002" name="TI Build Tools" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.exe.DebugToolchain" targetTool="com.ti.ccstudio.buildDefinitions.C6000_7.4.exe.linkerDebug.1000000003">
+                            <option id="com.ti.ccstudio.buildDefinitions.core.OPT_TAGS.1000000004" superClass="com.ti.ccstudio.buildDefinitions.core.OPT_TAGS" valueType="stringList">
+                                <listOptionValue value="DEVICE_CONFIGURATION_ID=com.ti.ccstudio.deviceModel.C6000.CustomC6000Device"/>
+                                <listOptionValue value="DEVICE_ENDIANNESS=little"/>
+                                <listOptionValue value="OUTPUT_FORMAT=ELF"/>
+                                <listOptionValue value="RUNTIME_SUPPORT_LIBRARY=libc.a"/>
+                                <listOptionValue value="OUTPUT_TYPE=executable"/>
+                                <listOptionValue value="CCS_MBS_VERSION=70.0.0"/>
+                            </option>
+                            <option id="com.ti.ccstudio.buildDefinitions.core.OPT_CODEGEN_VERSION.1000000005" superClass="com.ti.ccstudio.buildDefinitions.core.OPT_CODEGEN_VERSION" value="8.5.0.LTS" valueType="string"/>
+                            <targetPlatform id="com.ti.ccstudio.buildDefinitions.C6000_7.4.exe.targetPlatformDebug.1122006134" name="Platform" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.exe.targetPlatformDebug"/>
+                            <builder buildPath="${BuildDirectory}" id="com.ti.ccstudio.buildDefinitions.C6000_7.4.exe.builderDebug.1000000006" name="GNU Make.Debug" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.exe.builderDebug"/>
+                            <tool id="com.ti.ccstudio.buildDefinitions.C6000_7.4.exe.compilerDebug.1000000007" name="C6000 Compiler" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.exe.compilerDebug">
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_7.4.compilerID.ABI.1000000008" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.compilerID.ABI" value="com.ti.ccstudio.buildDefinitions.C6000_7.4.compilerID.ABI.eabi" valueType="enumerated"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_7.4.compilerID.SILICON_VERSION.1000000009" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.compilerID.SILICON_VERSION" value="6600" valueType="string"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_7.4.compilerID.DEBUGGING_MODEL.534697310" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.compilerID.DEBUGGING_MODEL" value="com.ti.ccstudio.buildDefinitions.C6000_7.4.compilerID.DEBUGGING_MODEL.SYMDEBUG__DWARF" valueType="enumerated"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_7.4.compilerID.INCLUDE_PATH.1298697213" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.compilerID.INCLUDE_PATH" valueType="includePath">
+                                    <listOptionValue value="${CG_TOOL_ROOT}/include"/>
+                                    <listOptionValue value="C:/ti/work/radar_60ghz_awr6843/radar_60ghz_awr6843_dss_new"/>
+                                    <listOptionValue value="C:/ti/work/radar_60ghz_awr6843/radar_60ghz_awr6843_dss_new/include"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages"/>
+                                    <listOptionValue value="C:/ti/bios_6_73_01_01/packages"/>
+                                    <listOptionValue value="C:/ti/xdctools_3_50_08_24_core/packages"/>
+                                    <listOptionValue value="C:/ti/mathlib_c674x_3_1_2_1/packages"/>
+                                    <listOptionValue value="C:/ti/mathlib_c66x_3_1_2_1/packages"/>
+                                </option>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_7.4.compilerID.DEFINE.1000000015" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.compilerID.DEFINE" valueType="definedSymbols">
+                                    <listOptionValue value="ti_targets_C66"/>
+                                    <listOptionValue value="SOC_XWR68XX"/>
+                                    <listOptionValue value="SUBSYS_DSS"/>
+                                    <listOptionValue value="OBJDET_NO_RANGE"/>
+                                    <listOptionValue value="DebugP_LOG_ENABLED"/>
+                                    <listOptionValue value="APP_RESOURCE_FILE=&quot;&lt;ti/demo/xwr68xx/mmw/mmw_res.h&gt;&quot;"/>
+                                    <listOptionValue value="MMWAVE_SHMEM_BANK_SIZE=0x20000U"/>
+                                    <listOptionValue value="MMWAVE_L3RAM_NUM_BANK=6U"/>
+                                </option>
+                                <inputType id="com.ti.ccstudio.buildDefinitions.C6000_7.4.compiler.inputType__C_SRCS.1000000010" name="C Sources" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.compiler.inputType__C_SRCS"/>
+                            </tool>
+                            <tool id="com.ti.ccstudio.buildDefinitions.C6000_7.4.exe.linkerDebug.1000000003" name="C6000 Linker" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.exe.linkerDebug">
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_7.4.linkerID.OUTPUT_FILE.1000000011" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.linkerID.OUTPUT_FILE" value="${ProjName}.out" valueType="string"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_7.4.linkerID.LIBRARY.1000000012" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.linkerID.LIBRARY" valueType="libs">
+                                    <listOptionValue value="&quot;libc.a&quot;"/>
+                                    <listOptionValue value="&quot;libcrc_xwr68xx.ae674&quot;"/>
+                                    <listOptionValue value="&quot;libmailbox_xwr68xx.ae674&quot;"/>
+                                    <listOptionValue value="&quot;libedma_xwr68xx.ae674&quot;"/>
+                                    <listOptionValue value="&quot;libsoc_xwr68xx.ae674&quot;"/>
+                                    <listOptionValue value="&quot;libosal_xwr68xx.ae674&quot;"/>
+                                    <listOptionValue value="&quot;libdpm_xwr68xx.ae674&quot;"/>
+                                    <listOptionValue value="&quot;libcfarcaproc_dsp_xwr68xx.ae674&quot;"/>
+                                    <listOptionValue value="&quot;libdopplerproc_dsp_xwr68xx.ae674&quot;"/>
+                                    <listOptionValue value="&quot;libaoaproc_dsp_xwr68xx.ae674&quot;"/>
+                                    <listOptionValue value="&quot;libdpedma_hwa_xwr68xx.ae674&quot;"/>
+                                    <listOptionValue value="&quot;libmmwavealg_xwr68xx.ae674&quot;"/>
+                                    <listOptionValue value="&quot;libmathutils.ae674&quot;"/>
+                                    <listOptionValue value="&quot;dsplib.ae64P&quot;"/>
+                                    <listOptionValue value="&quot;mathlib.ae674&quot;"/>
+                                </option>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_7.4.linkerID.XML_LINK_INFO.542202571" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.linkerID.XML_LINK_INFO" value="${ProjName}_linkInfo.xml" valueType="string"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_7.4.linkerID.SEARCH_PATH.1931726689" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.linkerID.SEARCH_PATH" valueType="libPaths">
+                                    <listOptionValue value="${CG_TOOL_ROOT}/lib"/>
+                                    <listOptionValue value="${CG_TOOL_ROOT}/include"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/crc/lib"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/mailbox/lib"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/edma/lib"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/soc/lib"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/osal/lib"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/control/dpm/lib"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/datapath/dpc/dpu/dopplerproc/lib"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/datapath/dpc/dpu/cfarcaproc/lib"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/datapath/dpc/dpu/aoaproc/lib"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/datapath/dpedma/lib"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/alg/mmwavelib/lib"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/utils/mathutils/lib"/>
+                                    <listOptionValue value="C:/ti/dsplib_c64Px_3_4_0_0/packages/ti/dsplib/lib"/>
+                                    <listOptionValue value="C:/ti/mathlib_c674x_3_1_2_1/packages/ti/mathlib/lib"/>
+                                </option>
+                                <inputType id="com.ti.ccstudio.buildDefinitions.C6000_7.4.exeLinker.inputType__CMD_SRCS.1000000013" name="Linker Command Files" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.exeLinker.inputType__CMD_SRCS"/>
+                            </tool>
+                        </toolChain>
+                    </folderInfo>
+                    <sourceEntries>
+                        <entry excluding="src|configPkg|configPkg/**" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name=""/>
+                    </sourceEntries>
+                </configuration>
+            </storageModule>
+            <storageModule moduleId="org.eclipse.cdt.core.externalSettings"/>
+        </cconfiguration>
+        <cconfiguration id="com.ti.ccstudio.buildDefinitions.C6000.Release.1000000101">
+            <storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="com.ti.ccstudio.buildDefinitions.C6000.Release.1000000101" moduleId="org.eclipse.cdt.core.settings" name="Release">
+                <externalSettings/>
+                <extensions>
+                    <extension id="com.ti.ccstudio.binaryparser.CoffParser" point="org.eclipse.cdt.core.BinaryParser"/>
+                    <extension id="org.eclipse.cdt.core.GmakeErrorParser" point="com.ti.ccs.project.ErrorParser"/>
+                    <extension id="com.ti.ccs.errorparser.CompilerErrorParser_TI" point="com.ti.ccs.project.ErrorParser"/>
+                    <extension id="com.ti.ccstudio.errorparser.CoffErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+                    <extension id="com.ti.ccstudio.errorparser.LinkErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+                    <extension id="com.ti.ccstudio.errorparser.AsmErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+                </extensions>
+            </storageModule>
+            <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+                <configuration artifactExtension="out" artifactName="${ProjName}" buildProperties="" id="com.ti.ccstudio.buildDefinitions.C6000.Release.1000000101" name="Release" parent="com.ti.ccstudio.buildDefinitions.C6000.Release">
+                    <folderInfo id="com.ti.ccstudio.buildDefinitions.C6000.Release.1000000101." name="/" resourcePath="">
+                        <toolChain id="com.ti.ccstudio.buildDefinitions.C6000_7.4.exe.ReleaseToolchain.1000000102" name="TI Build Tools" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.exe.ReleaseToolchain" targetTool="com.ti.ccstudio.buildDefinitions.C6000_7.4.exe.linkerRelease.1000000103">
+                            <option id="com.ti.ccstudio.buildDefinitions.core.OPT_TAGS.1000000104" superClass="com.ti.ccstudio.buildDefinitions.core.OPT_TAGS" valueType="stringList">
+                                <listOptionValue value="DEVICE_CONFIGURATION_ID=com.ti.ccstudio.deviceModel.C6000.CustomC6000Device"/>
+                                <listOptionValue value="DEVICE_ENDIANNESS=little"/>
+                                <listOptionValue value="OUTPUT_FORMAT=ELF"/>
+                                <listOptionValue value="RUNTIME_SUPPORT_LIBRARY=libc.a"/>
+                                <listOptionValue value="OUTPUT_TYPE=executable"/>
+                                <listOptionValue value="CCS_MBS_VERSION=70.0.0"/>
+                            </option>
+                            <option id="com.ti.ccstudio.buildDefinitions.core.OPT_CODEGEN_VERSION.1000000105" superClass="com.ti.ccstudio.buildDefinitions.core.OPT_CODEGEN_VERSION" value="8.5.0.LTS" valueType="string"/>
+                            <targetPlatform id="com.ti.ccstudio.buildDefinitions.C6000_7.4.exe.targetPlatformRelease.1000000106" name="Platform" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.exe.targetPlatformRelease"/>
+                            <builder buildPath="${BuildDirectory}" id="com.ti.ccstudio.buildDefinitions.C6000_7.4.exe.builderRelease.1000000107" name="GNU Make.Release" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.exe.builderRelease"/>
+                            <tool id="com.ti.ccstudio.buildDefinitions.C6000_7.4.exe.compilerRelease.1000000108" name="C6000 Compiler" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.exe.compilerRelease">
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_7.4.compilerID.ABI.1000000109" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.compilerID.ABI" value="com.ti.ccstudio.buildDefinitions.C6000_7.4.compilerID.ABI.eabi" valueType="enumerated"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_7.4.compilerID.SILICON_VERSION.1000000110" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.compilerID.SILICON_VERSION" value="6600" valueType="string"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_7.4.compilerID.INCLUDE_PATH.1000000111" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.compilerID.INCLUDE_PATH" valueType="includePath">
+                                    <listOptionValue value="${CG_TOOL_ROOT}/include"/>
+                                    <listOptionValue value="C:/ti/work/radar_60ghz_awr6843/radar_60ghz_awr6843_dss_new"/>
+                                    <listOptionValue value="C:/ti/work/radar_60ghz_awr6843/radar_60ghz_awr6843_dss_new/include"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages"/>
+                                    <listOptionValue value="C:/ti/bios_6_73_01_01/packages"/>
+                                    <listOptionValue value="C:/ti/xdctools_3_50_08_24_core/packages"/>
+                                    <listOptionValue value="C:/ti/mathlib_c674x_3_1_2_1/packages"/>
+                                    <listOptionValue value="C:/ti/mathlib_c66x_3_1_2_1/packages"/>
+                                </option>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_7.4.compilerID.DEFINE.1000000112" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.compilerID.DEFINE" valueType="definedSymbols">
+                                    <listOptionValue value="ti_targets_C66"/>
+                                    <listOptionValue value="SOC_XWR68XX"/>
+                                    <listOptionValue value="SUBSYS_DSS"/>
+                                    <listOptionValue value="OBJDET_NO_RANGE"/>
+                                    <listOptionValue value="DebugP_LOG_ENABLED"/>
+                                    <listOptionValue value="APP_RESOURCE_FILE=&quot;&lt;ti/demo/xwr68xx/mmw/mmw_res.h&gt;&quot;"/>
+                                    <listOptionValue value="MMWAVE_SHMEM_BANK_SIZE=0x20000U"/>
+                                    <listOptionValue value="MMWAVE_L3RAM_NUM_BANK=6U"/>
+                                </option>
+                                <inputType id="com.ti.ccstudio.buildDefinitions.C6000_7.4.compiler.inputType__C_SRCS.1000000113" name="C Sources" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.compiler.inputType__C_SRCS"/>
+                            </tool>
+                            <tool id="com.ti.ccstudio.buildDefinitions.C6000_7.4.exe.linkerRelease.1000000103" name="C6000 Linker" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.exe.linkerRelease">
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_7.4.linkerID.OUTPUT_FILE.1000000114" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.linkerID.OUTPUT_FILE" value="${ProjName}.out" valueType="string"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_7.4.linkerID.LIBRARY.1000000115" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.linkerID.LIBRARY" valueType="libs">
+                                    <listOptionValue value="&quot;libc.a&quot;"/>
+                                    <listOptionValue value="&quot;libcrc_xwr68xx.ae674&quot;"/>
+                                    <listOptionValue value="&quot;libmailbox_xwr68xx.ae674&quot;"/>
+                                    <listOptionValue value="&quot;libedma_xwr68xx.ae674&quot;"/>
+                                    <listOptionValue value="&quot;libsoc_xwr68xx.ae674&quot;"/>
+                                    <listOptionValue value="&quot;libosal_xwr68xx.ae674&quot;"/>
+                                    <listOptionValue value="&quot;libdpm_xwr68xx.ae674&quot;"/>
+                                    <listOptionValue value="&quot;libcfarcaproc_dsp_xwr68xx.ae674&quot;"/>
+                                    <listOptionValue value="&quot;libdopplerproc_dsp_xwr68xx.ae674&quot;"/>
+                                    <listOptionValue value="&quot;libaoaproc_dsp_xwr68xx.ae674&quot;"/>
+                                    <listOptionValue value="&quot;libdpedma_hwa_xwr68xx.ae674&quot;"/>
+                                    <listOptionValue value="&quot;libmmwavealg_xwr68xx.ae674&quot;"/>
+                                    <listOptionValue value="&quot;libmathutils.ae674&quot;"/>
+                                    <listOptionValue value="&quot;dsplib.ae64P&quot;"/>
+                                    <listOptionValue value="&quot;mathlib.ae674&quot;"/>
+                                </option>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_7.4.linkerID.XML_LINK_INFO.1000000116" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.linkerID.XML_LINK_INFO" value="${ProjName}_linkInfo.xml" valueType="string"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_7.4.linkerID.SEARCH_PATH.1000000117" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.linkerID.SEARCH_PATH" valueType="libPaths">
+                                    <listOptionValue value="${CG_TOOL_ROOT}/lib"/>
+                                    <listOptionValue value="${CG_TOOL_ROOT}/include"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/crc/lib"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/mailbox/lib"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/edma/lib"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/soc/lib"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/osal/lib"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/control/dpm/lib"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/datapath/dpc/dpu/dopplerproc/lib"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/datapath/dpc/dpu/cfarcaproc/lib"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/datapath/dpc/dpu/aoaproc/lib"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/datapath/dpedma/lib"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/alg/mmwavelib/lib"/>
+                                    <listOptionValue value="C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/utils/mathutils/lib"/>
+                                    <listOptionValue value="C:/ti/dsplib_c64Px_3_4_0_0/packages/ti/dsplib/lib"/>
+                                    <listOptionValue value="C:/ti/mathlib_c674x_3_1_2_1/packages/ti/mathlib/lib"/>
+                                </option>
+                                <inputType id="com.ti.ccstudio.buildDefinitions.C6000_7.4.exeLinker.inputType__CMD_SRCS.1000000118" name="Linker Command Files" superClass="com.ti.ccstudio.buildDefinitions.C6000_7.4.exeLinker.inputType__CMD_SRCS"/>
+                            </tool>
+                        </toolChain>
+                    </folderInfo>
+                    <sourceEntries>
+                        <entry excluding="src|configPkg|configPkg/**" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name=""/>
+                    </sourceEntries>
+                </configuration>
+            </storageModule>
+            <storageModule moduleId="org.eclipse.cdt.core.externalSettings"/>
+        </cconfiguration>
+    </storageModule>
+    <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+        <project id="radar_60ghz_awr6843_dss_new.com.ti.ccstudio.buildDefinitions.C6000.ProjectType.1000000014" name="C6000" projectType="com.ti.ccstudio.buildDefinitions.C6000.ProjectType"/>
+    </storageModule>
+    <storageModule moduleId="scannerConfiguration"/>
+</cproject>

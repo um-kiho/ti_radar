@@ -1,0 +1,320 @@
+IWR6843AOP EVM 펌웨어 프로그래밍 방법
+IWR6843AOP EVM에 펌웨어를 올리는 방법은 크게 3가지가 있습니다.
+
+방법 1: CCS (Code Composer Studio) JTAG 디버깅 (개발 중 권장)
+개발 및 디버깅 시 가장 많이 사용하는 방법입니다.
+
+사전 준비:
+
+IWR6843AOP EVM에는 XDS110 디버거가 내장되어 있습니다
+USB 케이블로 PC와 EVM 연결
+절차:
+
+EVM의 SOP (Sense on Power) 점퍼 설정을 **개발 모드 (Functional Mode)**로 설정
+SOP0 = 0, SOP1 = 0, SOP2 = 0 (모두 Open)
+EVM 전원을 인가 (USB 연결)
+CCS에서 프로젝트를 빌드 (.out 파일 생성)
+Run > Debug (또는 F11)로 디버그 세션 시작
+CCS가 자동으로 .out 파일을 타겟에 로드
+Run > Resume (또는 F8)로 실행
+이 방법은 RAM에 로드하는 것이므로 전원을 끄면 프로그램이 사라집니다.
+
+방법 2: UniFlash를 이용한 플래시 프로그래밍 (배포/영구 저장 권장)
+전원을 꺼도 유지되도록 내부 플래시에 영구적으로 기록하는 방법입니다.
+
+사전 준비:
+
+TI UniFlash 설치 (CCS와 별도)
+빌드된 바이너리 파일 (.bin 또는 .out)
+절차:
+
+EVM의 SOP 점퍼를 플래싱 모드로 설정
+SOP0 = 0, SOP1 = 0, SOP2 = 1 (SOP2만 Short)
+EVM 전원을 인가 (USB 연결)
+UniFlash 실행
+디바이스 선택: IWR6843AOP 선택
+연결 설정: 해당 COM 포트 선택 (장치 관리자에서 "XDS110 Class Application/User UART" 포트 확인)
+바이너리 이미지 파일 경로 지정
+mmWave SDK 데모의 경우: meta_image 또는 개별 MSS/DSS .bin 파일
+Flash 버튼 클릭
+완료 후 SOP 점퍼를 다시 Functional Mode로 변경 (모두 Open)
+EVM 전원 재인가 -> 플래시에 저장된 펌웨어가 자동 실행
+방법 3: UART 부트로더 (Serial Flashing)
+UniFlash 없이 커맨드라인으로 플래싱하는 방법입니다.
+
+절차:
+
+SOP 점퍼를 플래싱 모드 (SOP2 = 1)로 설정
+EVM 전원 인가
+mmWave SDK에 포함된 플래싱 유틸리티 사용:
+C:\ti\mmwave_sdk_03_06_02_00-LTS\packages\ti\utils\flash\
+이 경로에 xwr6xxx_flash_programmer 바이너리와 관련 스크립트가 있습니다.
+
+SOP 점퍼 설정 요약
+모드	                SOP0	        SOP1	            SOP2	            용도
+Functional Mode         Open            Open                Open               일반 실행 / JTAG 디버깅
+Flash Programming Mode  Open            Open                Short              UniFlash / UART로 플래시
+현재 프로젝트 기준 권장 워크플로우
+현재 프로젝트(radar_60ghz_awr6843)는 CCS 프로젝트이므로:
+
+개발/디버깅 단계: CCS에서 빌드 후 JTAG으로 로드 및 디버그 (방법 1)
+배포/영구 저장 단계: 빌드된 바이너리를 UniFlash로 내부 플래시에 기록 (방법 2)
+참고: IWR6843AOP은 MSS(Cortex-R4F)와 DSS(C674x DSP) 두 개의 코어가 있습니다. 
+현재 프로젝트는 MSS(R4F) 타겟입니다. 만약 DSS도 사용하는 경우, 
+두 이미지를 meta_image로 결합하여 한 번에 플래싱할 수 있습니다.
+
+XDS110 인식 안 됨 - 문제 해결 가이드
+1. 하드웨어 구성 확인 (가장 흔한 원인)
+IWR6843AOP EVM은 BoosterPack 형태이기 때문에, 단독으로는 XDS110 디버거가 내장되어 있지 않을 수 있습니다.
+
+MMWAVEICBOOST 캐리어 보드와 함께 사용하고 계신가요?
+MMWAVEICBOOST 캐리어 보드에 XDS110이 내장되어 있습니다
+USB 케이블은 캐리어 보드의 USB 포트에 연결해야 합니다 (EVM 자체가 아님)
+만약 캐리어 보드 없이 사용 중이라면, 별도의 XDS110 외부 디버거가 필요합니다
+2. SOP 점퍼 설정 후 전원 순서 확인
+SOP 핀은 전원 인가 시점에만 읽힙니다. 반드시 이 순서를 따라야 합니다:
+
+USB 케이블 분리 (전원 완전 차단)
+SOP 점퍼를 원하는 위치로 설정
+2~3초 대기 후 USB 케이블 다시 연결
+Windows 장치 관리자에서 XDS110 장치가 나타나는지 확인
+그 후 CCS에서 디버그 실행
+SOP 변경 후 전원 재인가 없이 디버그를 시도하면 이전 설정이 유지됩니다.
+
+3. Windows 장치 관리자에서 XDS110 확인
+USB 연결 후 장치 관리자에서 다음 항목이 보이는지 확인하세요:
+
+포트(COM & LPT) 아래에:
+XDS110 Class Application/User UART (COMxx)
+XDS110 Class Auxiliary Data Port (COMxx)
+범용 직렬 버스 컨트롤러 아래에:
+XDS110 (...)
+이 항목들이 전혀 보이지 않는 경우:
+
+USB 드라이버가 설치되지 않았을 가능성이 높습니다
+CCS 설치 경로의 드라이버를 수동 설치해 보세요:
+C:\ti\ccs2050\ccs\install_scripts\install_drivers.bat
+이 배치파일을 관리자 권한으로 실행하면 XDS110 드라이버가 설치됩니다.
+
+4. CCS에서 Target Configuration 확인
+CCS에서 디버그 시 올바른 타겟 설정이 필요합니다:
+
+View > Target Configurations 열기
+사용 중인 .ccxml 파일에서:
+Connection: Texas Instruments XDS110 USB Debug Probe
+Device: IWR6843 (또는 AWR6843)
+타겟 설정이 없다면 새로 생성:
+File > New > Target Configuration File
+Connection: Texas Instruments XDS110 USB Debug Probe
+Board or Device: IWR6843
+Save 후 Test Connection 버튼 클릭
+5. Test Connection으로 연결 진단
+타겟 설정 파일(.ccxml)을 열고 Test Connection 버튼을 누르면 XDS110과의 통신 상태를 확인할 수 있습니다. 이 결과에 따라:
+
+결과	조치
+"PASS" 전체 통과
+연결 정상 → 디버그 재시도
+XDS110 not found
+USB 드라이버 재설치 / 케이블 교체
+JTAG connection failed
+SOP 설정 확인 / 전원 재인가
+현재 어떤 하드웨어 구성으로 사용하고 계신지 (캐리어 보드 유무, USB 연결 위치 등) 알려주시면 더 구체적으로 도움드릴 수 있습니다.
+
+COM9과 COM4가 나타난다면 USB 드라이버는 정상적으로 설치되어 있는 것입니다. XDS110이 Windows에서는 인식되고 있으니, 문제는 CCS 디버그 연결 설정 쪽일 가능성이 높습니다.
+
+참고로 CCS 2050 (Theia 기반)에서는 install_drivers.bat가 없고, 드라이버 파일은 아래 경로에 있습니다:
+
+C:\ti\ccs2050\ccs\ccs_base\emulation\windows\xds110_drivers\
+하지만 COM 포트가 이미 생성되었으므로 드라이버 문제는 아닙니다.
+
+실제 원인 파악
+COM4, COM9이 보인다는 것은 XDS110 하드웨어 자체는 정상입니다. CCS에서 "XDS110이 인식되지 않았다"는 에러가 나오는 주요 원인은 다음과 같습니다:
+
+1. Target Configuration (.ccxml) 파일 확인
+현재 프로젝트에 .ccxml 파일이 없는 것으로 보입니다. CCS에서 디버그를 실행하려면 올바른 타겟 설정이 필요합니다.
+
+CCS에서 새 타겟 설정 생성:
+
+File > New > Target Configuration File
+파일 이름: IWR6843AOP.ccxml
+Connection: Texas Instruments XDS110 USB Debug Probe
+Board or Device: IWR6843 검색 후 선택
+Save
+Test Connection 버튼 클릭 → 결과 확인
+2. 다른 프로그램이 COM 포트를 점유하고 있을 수 있음
+mmWave Demo Visualizer, 시리얼 터미널 (PuTTY, Tera Term 등), 또는 다른 프로그램이 COM4/COM9을 사용 중이면 XDS110 연결이 실패합니다
+CCS 디버그 전에 해당 포트를 사용하는 모든 프로그램을 종료하세요
+3. XDS110 펌웨어 버전 불일치
+CCS 2050에서 요구하는 XDS110 펌웨어 버전과 보드의 XDS110 펌웨어가 맞지 않을 수 있습니다. CCS가 자동으로 업데이트를 제안할 수도 있지만, 수동으로 확인하려면:
+
+C:\ti\ccs2050\ccs\ccs_base\common\uscif\xds110\
+이 경로에 XDS110 관련 도구가 있습니다.
+
+4. 정확한 에러 메시지
+CCS에서 디버그 실행 시 나오는 정확한 에러 메시지 전체를 알려주시면 더 정확하게 원인을 파악할 수 있습니다. 예를 들어:
+
+"Error connecting to the target: XDS110: ..." 이후 내용이 중요합니다
+우선 Test Connection 결과가 어떻게 나오는지 확인해 주시겠어요? 그리고 혹시 MMWAVEICBOOST 캐리어 보드를 함께 사용 중이신지도 알려주시면 도움이 됩니다
+
+이 보드를 확인했습니다. IWR6843AOPEVM으로, MISSION AOP BOARD와 BREAKAWAY BOARD가 결합된 형태이며, BREAKAWAY BOARD에 XDS110이 내장되어 있습니다.
+
+COM4와 COM9이 나타난다면 XDS110 USB 하드웨어는 정상 동작 중입니다. 문제의 원인을 찾았습니다.
+
+이제 원인을 정확히 파악했습니다. TI 공식 사용자 가이드(SWRU546E)를 확인한 결과, 중요한 사실을 발견했습니다.
+
+핵심 원인: 이 보드에는 XDS110이 없습니다
+IWR6843AOPEVM의 EMULATOR USB PORT는 XDS110이 아니라 CP2105 (USB-to-UART 변환기)입니다.
+
+COM4, COM9 = CP2105에서 생성된 UART 포트 (XDS110이 아님)
+CP2105는 UART 통신만 제공하며, JTAG 디버깅은 지원하지 않습니다
+TI 공식 문서에 명시되어 있습니다:
+
+"When split, the board cannot be put back together and many features are lost; Raw data capture, JTAG debug and other features requiring the 60 pin SAMTEC connectors are permanently lost."
+
+"The IWR6843AOP can be used in modular mode or mounted on the MMWAVEICBOOST for debugging."
+
+즉, CCS JTAG 디버깅은 MMWAVEICBOOST 캐리어 보드가 필요합니다.
+
+이 보드에서 할 수 있는 것 (MMWAVEICBOOST 없이)
+UniFlash를 이용한 UART 플래싱 (가능)
+MMWAVEICBOOST 없이도 UniFlash로 펌웨어를 플래시에 기록할 수 있습니다.
+
+SOP 스위치 설정 (공식 문서 Table 5-3 기준):
+
+모드	            S1.3 (SOP0)	        S1.4 (SOP1)	        S3 (SOP2)
+Functional (실행)   OFF                 OFF                 OFF
+Flashing (플래싱)   OFF                 OFF                 ON
+참고: SOP0은 OFF일 때 HIGH, ON일 때 LOW (반전). 
+     SOP1/SOP2는 OFF=LOW, ON=HIGH (정상).
+
+플래싱 절차:
+
+S3(SOP2)를 ON으로 설정 (S1.3, S1.4는 OFF 유지)
+USB를 EMULATOR USB PORT (왼쪽)에 연결
+SW2 (리셋 버튼) 을 눌러 보드 리셋
+UniFlash 실행
+Device: IWR6843AOP 선택
+COM 포트: Enhanced COM port 선택 (Application/User UART 포트)
+빌드된 .bin 이미지 로드 후 Flash
+완료 후 S3를 OFF로 되돌리고 리셋 → 펌웨어 자동 실행
+CCS JTAG 디버깅을 하려면
+MMWAVEICBOOST 캐리어 보드가 반드시 필요합니다. MMWAVEICBOOST에 XDS110과 JTAG 커넥터가 내장되어 있습니다.
+
+IWR6843AOPEVM을 MMWAVEICBOOST에 장착
+MMWAVEICBOOST의 SOP 점퍼를 Development Mode로 설정 (SOP[2:0] = 011)
+MMWAVEICBOOST의 USB로 연결
+CCS에서 JTAG 디버그 실행
+
+이미지를 직접 보여드리기는 어렵지만, TI 공식 페이지와 사용자 가이드의 정보를 바탕으로 MMWAVEICBOOST의 외관과 구성을 설명드리겠습니다.
+
+MMWAVEICBOOST 캐리어 보드
+실물 사진은 아래 TI 공식 링크에서 확인하실 수 있습니다:
+
+제품 페이지: https://www.ti.com/tool/MMWAVEICBOOST
+하드웨어 셋업 영상: https://www.ti.com/video/6205896562001
+보드 구성 (SWRU546E 문서 기준)
+┌─────────────────────────────────────────────────────────┐
+│                    MMWAVEICBOOST                         │
+│                                                         │
+│  ┌──────────┐                    ┌──────────────────┐   │
+│  │ 60-pin   │  ┌──────────┐     │  DCA1000 60-pin  │   │
+│  │ HD Conn  │  │          │     │  HD Connector     │   │
+│  │ (센서EVM │  │ XDS110   │     │  (ADC 캡처용)    │   │
+│  │  장착)   │  │ 디버거   │     └──────────────────┘   │
+│  └──────────┘  └──────────┘                             │
+│                                                         │
+│  ┌──────┐   ┌──────────┐   ┌────────────┐              │
+│  │ SOP  │   │ 14-pin   │   │ 40-pin     │              │
+│  │점퍼  │   │ JTAG     │   │ LaunchPad  │              │
+│  │P4,P5 │   │ Connector│   │ Connector  │              │
+│  │P6    │   └──────────┘   └────────────┘              │
+│                                                         │
+│  [5V DC Jack]  [XDS110 USB]  [SW1] [SW2]  [S1 DIP SW]  │
+└─────────────────────────────────────────────────────────┘
+주요 구성 요소         
+구성 요소	                설명
+XDS110 USB                  CCS JTAG 디버깅용 USB 포트 (이 보드의 핵심)
+60-pin HD Connector         IWR6843AOPEVM 등 센서 모듈 장착 커넥터
+14-pin JTAG Connector       외부 디버거 연결용
+SOP 점퍼 (P4, P5, P6)       SOP0/SOP1/SOP2 설정 (Development/Functional/Flash 모드)
+DCA1000 Connector           Raw ADC 데이터 캡처용
+40-pin LaunchPad Connector  BoosterPack 연결용
+S1 DIP Switch               UART/SPI 라우팅 설정
+5V DC Jack                  외부 전원 입력
+SW1                         GPIO_1 버튼
+SW2                         리셋 버튼
+
+IWR6843AOPEVM 장착 시
+IWR6843AOPEVM(breakaway 포함)을 MMWAVEICBOOST의 60-pin 커넥터에 장착하면:
+
+XDS110 → JTAG → IWR6843AOP 연결이 성립
+MMWAVEICBOOST의 SOP 점퍼가 보드의 SOP 설정을 오버라이드
+CCS에서 JTAG 디버깅 가능
+
+구매 정보
+부품번호: MMWAVEICBOOST
+TI 주문 페이지: https://www.ti.com/tool/MMWAVEICBOOST
+구성품: 캐리어 보드, 스탠드오프, 나사, USB 케이블, 퀵 스타트 가이드
+현재 MMWAVEICBOOST 없이 진행하신다면, UniFlash를 통한 UART 플래싱으로 펌웨어를 
+기록하고 실행하는 방법을 사용하시면 됩니다. 구매를 검토하고 계신가요?
+
+모든 변환 도구가 확인되었습니다. 이제 ELF 파일을 UniFlash에서 플래싱 가능한 meta image로 변환하겠습니다.
+
+현재 상황을 정리하면:
+
+radar_60ghz_awr6843.bin은 이름만 .bin이지 실제는 ELF 파일 (0x464c457f = \x7fELF)
+IWR6843AOP ROM 부트로더는 mmWave meta image 형식만 인식
+mmWave SDK에 포함된 generateMetaImage.bat으로 변환 필요
+MSS 전용 프로젝트 (DSS 없음)이므로 다음 명령으로 변환합니다:
+
+
+변경 내용
+1. 새 파일: generate_flash_image.bat
+프로젝트 루트에 meta image 변환 스크립트를 생성했습니다.
+
+@echo off
+REM =============================================================
+REM Generate mmWave meta image for UniFlash programming
+// ... 이하 내용 ...
+이 스크립트는:
+
+빌드 출력 .out (ELF) 파일을 입력으로 받아
+mmWave SDK의 generateMetaImage.bat을 호출하여
+UniFlash용 *_flash.bin (meta image)을 자동 생성합니다
+2. .cproject 수정
+Debug, Release 두 빌드 설정 모두에 Post-build step을 추가했습니다:
+
+
+"${ProjDir}/generate_flash_image.bat" "${BuildDirectory}" ${ProjName}
+이후 빌드 워크플로우
+CCS에서 Build 하면 자동으로:
+
+1. 컴파일 → radar_60ghz_awr6843.out (ELF)
+2. [Post-build] → radar_60ghz_awr6843_flash.bin (meta image) ← 자동 생성!
+UniFlash에서는 radar_60ghz_awr6843_flash.bin을 선택하면 바로 플래싱됩니다.
+
+참고: .cproject 파일을 수정했으므로, CCS에서 프로젝트를 다시 열거나 Refresh (F5)해야 변경 사항이 반영됩니다.
+
+
+UART 핀mux가 EVM/SDK와 불일치
+board_config.c에서 UARTA를 PINH14/PINF14로 잡고 있었는데, xWR68xx mmWave 데모(실제 IWR6843AOPEVM 배선)는 UARTA = PINN5(TX) / PINN4(RX) 입니다. PINF14는 UARTB TX용이라, 지금까지는 USB 변환기 쪽으로 신호가 거의 안 나갔을 가능성이 큽니다.
+
+부팅 직후 송신
+시작 문자열은 **UART_writePolling**으로 보내는 편이 안전해서, UART_SendRawBytesPolling을 추가해 사용했습니다.
+
+클럭 명시
+UART_Comm_Init에 uartParams.clockFrequency = MSS_SYS_VCLK 를 넣어 보드레이트 계산을 명확히 했습니다.
+
+수정 사항 요약
+파일	내용
+board_config.c
+UARTA → N5/N4, UARTB TX → F14 (SDK MmwDemo_platformInit과 동일)
+uart_comm.c
+MSS_SYS_VCLK, UART_SendRawBytesPolling()
+main.c
+시작 메시지를 UART_SendRawBytesPolling으로 전송
+사용 방법
+COM9 (CP2105 Enhanced) → 지금 코드의 UART 인스턴스 0 (UARTA) 에 연결됩니다.
+터미널은 921600, 8N1 (기존 UART_BAUD_RATE와 동일)로 맞추세요.
+여전히 안 보이면 COM4 (Standard / data 포트) 도 같은 보드레이트로 한 번 확인해 보세요. (데모에서는 데이터가 COM4로 나가기도 합니다.)
+빌드 후 플래시까지 다시 올린 뒤 COM9로 확인하면 됩니다.

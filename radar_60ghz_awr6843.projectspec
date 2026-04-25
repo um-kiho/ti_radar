@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    AWR6843AOP 60GHz Radar - CCS Project Specification
+    타겟: AWR6843AOP MSS (ARM Cortex-R4F)
+    빌드 환경: TI Code Composer Studio + mmWave SDK 03.06.02.00
+
+    사용법:
+      1) CCS에서 File → Import → CCS Projects → Select search-directory
+      2) 이 폴더를 선택하면 프로젝트 자동 인식
+      3) Build (Ctrl+B)
+
+    설치 경로 (다르면 아래 경로 수정):
+      mmWave SDK   : C:/ti/mmwave_sdk_03_06_02_00-LTS
+      ARM Compiler : C:/ti/ti-cgt-arm_16.9.6.LTS
+      SYS/BIOS     : C:/ti/bios_6_73_01_01
+      XDCtools      : C:/ti/xdctools_3_50_08_24_core
+-->
+<projectSpec>
+    <project
+        name="radar_60ghz_awr6843"
+        deviceFamily="ARM"
+        device="Cortex R.AWR6843AOP"
+        cgtVersion="16.9.6.LTS"
+        products="com.ti.rtsc.SYSBIOS:6.73.01.01"
+        connection="common/targetdb/connections/TIXDS110_Connection.xml"
+        toolChain="TI"
+        endianness="little"
+        outputType="executable"
+        description="AWR6843AOP 60GHz Radar - Presence, Vital Signs, Fall, Snore, Sleep"
+        launchWizard="false">
+
+        <!-- ════════ RTSC 설정 ════════ -->
+        <property name="target" value="ti.targets.arm.elf.R4Ft"/>
+        <property name="platform" value="ti.platforms.cortexR:IWR68XX:false:200"/>
+        <property name="buildProfile" value="release"/>
+        <property name="configuroOptions" value="--compileOptions &quot;--enum_type=int&quot; --xdcpath &quot;C:/ti/bios_6_73_01_01/packages;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages&quot;"/>
+
+        <!-- ════════ Debug 설정 ════════ -->
+        <configuration
+            name="Debug"
+            compilerBuildOptions="
+                --silicon_version=7R4
+                --code_state=16
+                --float_support=VFPv3D16
+                --abi=eabi
+                --c99
+                --opt_level=off
+                --opt_for_speed=0
+                --define=_DEBUG_
+                --define=SOC_XWR68XX
+                --define=SUBSYS_MSS
+                --define=DOWNLOAD_FROM_CCS
+                --define=DebugP_ASSERT_ENABLED
+                --enum_type=int
+                --diag_warning=225
+                --diag_wrap=off
+                --display_error_number
+                --gen_func_subsections=on
+                -g
+                -I${PROJECT_ROOT}
+                -I${PROJECT_ROOT}/include
+                -I&quot;C:/Users/umkih/radar_60ghz_awr6843/include&quot;
+                -I&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages&quot;
+                -I&quot;C:/ti/ti-cgt-arm_16.9.6.LTS/include&quot;
+                -I&quot;C:/ti/bios_6_73_01_01/packages&quot;
+                -I&quot;C:/ti/xdctools_3_50_08_24_core/packages&quot;
+            "
+            linkerBuildOptions="
+                --silicon_version=7R4
+                --reread_libs
+                --rom_model
+                --warn_sections
+                --display_error_number
+                --diag_wrap=off
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/control/mmwavelink/lib&quot;
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/control/mmwave/lib&quot;
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/soc/lib&quot;
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/uart/lib&quot;
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/gpio/lib&quot;
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/pinmux/lib&quot;
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/esm/lib&quot;
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/osal/lib&quot;
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/mailbox/lib&quot;
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/adcbuf/lib&quot;
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/crc/lib&quot;
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/edma/lib&quot;
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/dma/lib&quot;
+                -i&quot;C:/ti/ti-cgt-arm_16.9.6.LTS/lib&quot;
+                -llibc.a
+                -llibmmwavelink_xwr68xx.aer4f
+                -llibmmwave_xwr68xx.aer4f
+                -llibsoc_xwr68xx.aer4f
+                -llibosal_xwr68xx.aer4f
+                -llibuart_xwr68xx.aer4f
+                -llibgpio_xwr68xx.aer4f
+                -llibpinmux_xwr68xx.aer4f
+                -llibesm_xwr68xx.aer4f
+                -llibmailbox_xwr68xx.aer4f
+                -llibadcbuf_xwr68xx.aer4f
+                -llibcrc_xwr68xx.aer4f
+                -llibdma_xwr68xx.aer4f
+            "
+        />
+
+        <!-- ════════ Release 설정 ════════ -->
+        <configuration
+            name="Release"
+            compilerBuildOptions="
+                --silicon_version=7R4
+                --code_state=16
+                --float_support=VFPv3D16
+                --abi=eabi
+                --c99
+                --opt_level=3
+                --opt_for_speed=5
+                --define=SOC_XWR68XX
+                --define=SUBSYS_MSS
+                --define=DOWNLOAD_FROM_CCS
+                --enum_type=int
+                --diag_warning=225
+                --diag_wrap=off
+                --display_error_number
+                --gen_func_subsections=on
+                -I${PROJECT_ROOT}
+                -I${PROJECT_ROOT}/include
+                -I&quot;C:/Users/umkih/radar_60ghz_awr6843/include&quot;
+                -I&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages&quot;
+                -I&quot;C:/ti/ti-cgt-arm_16.9.6.LTS/include&quot;
+                -I&quot;C:/ti/bios_6_73_01_01/packages&quot;
+                -I&quot;C:/ti/xdctools_3_50_08_24_core/packages&quot;
+            "
+            linkerBuildOptions="
+                --silicon_version=7R4
+                --reread_libs
+                --rom_model
+                --warn_sections
+                --display_error_number
+                --diag_wrap=off
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/control/mmwavelink/lib&quot;
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/control/mmwave/lib&quot;
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/soc/lib&quot;
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/uart/lib&quot;
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/gpio/lib&quot;
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/pinmux/lib&quot;
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/esm/lib&quot;
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/osal/lib&quot;
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/mailbox/lib&quot;
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/adcbuf/lib&quot;
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/crc/lib&quot;
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/edma/lib&quot;
+                -i&quot;C:/ti/mmwave_sdk_03_06_02_00-LTS/packages/ti/drivers/dma/lib&quot;
+                -i&quot;C:/ti/ti-cgt-arm_16.9.6.LTS/lib&quot;
+                -llibc.a
+                -llibmmwavelink_xwr68xx.aer4f
+                -llibmmwave_xwr68xx.aer4f
+                -llibsoc_xwr68xx.aer4f
+                -llibosal_xwr68xx.aer4f
+                -llibuart_xwr68xx.aer4f
+                -llibgpio_xwr68xx.aer4f
+                -llibpinmux_xwr68xx.aer4f
+                -llibesm_xwr68xx.aer4f
+                -llibmailbox_xwr68xx.aer4f
+                -llibadcbuf_xwr68xx.aer4f
+                -llibcrc_xwr68xx.aer4f
+                -llibdma_xwr68xx.aer4f
+            "
+        />
+
+        <!-- ════════ 소스 파일 ════════ -->
+        <file path="src/main.c" openOnCreation="true" />
+        <file path="src/radar_config.c" />
+        <file path="src/data_processing.c" />
+        <file path="src/presence_detection.c" />
+        <file path="src/vital_signs.c" />
+        <file path="src/fall_detection.c" />
+        <file path="src/snore_detection.c" />
+        <file path="src/sleep_staging.c" />
+        <file path="src/uart_comm.c" />
+        <file path="src/board_config.c" />
+        <file path="src/bios_stubs.c" />
+
+        <!-- ════════ 헤더 파일 (include/) ════════ -->
+        <file path="include/radar_config.h" targetDirectory="include" />
+        <file path="include/data_processing.h" targetDirectory="include" />
+        <file path="include/presence_detection.h" targetDirectory="include" />
+        <file path="include/vital_signs.h" targetDirectory="include" />
+        <file path="include/fall_detection.h" targetDirectory="include" />
+        <file path="include/snore_detection.h" targetDirectory="include" />
+        <file path="include/sleep_staging.h" targetDirectory="include" />
+        <file path="include/uart_comm.h" targetDirectory="include" />
+
+        <!-- ════════ BIOS 설정 파일 ════════ -->
+        <file path="config/radar_mss.cfg" openOnCreation="false" />
+
+        <!-- ════════ 링커 커맨드 파일 ════════ -->
+        <file path="config/awr6843aop_mss.cmd" openOnCreation="false" />
+
+    </project>
+</projectSpec>

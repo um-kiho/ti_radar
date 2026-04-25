@@ -1,0 +1,29 @@
+------------------------------------------------------------------------------------------
+Gerber File Extension Report For: PROC091G.GBR   02-09-2021  11:18:50
+------------------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------------------
+Layer Extension     Layer Description                      
+------------------------------------------------------------------------------------------
+.GTO                Top Overlay                             
+.GTP                Top Paste                               
+.GTS                Top Solder                              
+.GTL                Top Layer                               
+.G1                 GND1                                    
+.G2                 Sig1                                    
+.G3                 PWR1                                    
+.G4                 PWR2                                    
+.G5                 Sig2                                    
+.G6                 GND2                                    
+.GBL                Bottom Layer                            
+.GBS                Bottom Solder                           
+.GBP                Bottom Paste                            
+.GBO                Bottom Overlay                          
+.GM1                M1 Board Outline                        
+.GM2                M2 Board Dimensions                     
+.GM10               M10 Fab Notes                           
+.GM12               M12 Stackup                             
+.GD1                Drill Drawing                           
+.GG1                Drill Guide                             
+------------------------------------------------------------------------------------------

@@ -1,0 +1,43 @@
+# --- TI Code Composer Studio (재생성 가능 산출물) ---
+Debug/
+Release/
+RemoteSystemsTempFiles/
+
+# Object / 링크 산출물(폴더 밖에 있을 때)
+*.obj
+*.o
+*.d
+*.map
+*.out
+*.abs
+*linkInfo.xml
+*.pbi
+*.pbd
+
+# --- 큰/임시 보드·플래시 이미지(필요 시 아래 주석 제거로 추적) ---
+# *.bin
+# *.meta
+# generated/
+
+# --- KiCad ---
+*-cache
+*fp-info-cache
+*.kicad_prl-bak
+*~$*
+
+# --- OS & 도구 ---
+Thumbs.db
+.DS_Store
+*.swp
+*.swo
+.history/
+
+# --- 로컬/비밀 설정(저장소에 올리지 않는 편이 안전) ---
+**/.claude/settings.local.json
+**/.mcp.json
+.mcp.json
+.env
+.env.*
+
+# --- Cursor(선택: 팀 공유 시 제거) ---
+.cursor/

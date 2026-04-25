@@ -1,0 +1,532 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "78999331-4e31-4b54-b166-0a189597b420")
+	(paper "User" 431.8 279.4)
+	(title_block
+		(title "TABLE_OF_CONTENTS")
+		(date "Not shown in title block")
+		(rev "Use project parameter SCH_Rev")
+		(company "Not shown in title block")
+	)
+	(lib_symbols)
+	(text "TABLE OF CONTENTS"
+		(exclude_from_sim no)
+		(at 167.64 78.74 0)
+		(effects
+			(font
+				(size 3.81 3.81)
+				(thickness 0.762)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "0db2bbdd-82e3-4d26-8182-8a0c95c3873a")
+	)
+	(text "12"
+		(exclude_from_sim no)
+		(at 170.18 165.1 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+			)
+			(justify left bottom)
+		)
+		(uuid "167e7fb9-43ba-4e3c-8d79-3c3050df23d7")
+	)
+	(text "7"
+		(exclude_from_sim no)
+		(at 170.18 139.7 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+			)
+			(justify left bottom)
+		)
+		(uuid "168bc621-09d9-4684-9f13-1a9e00246238")
+	)
+	(text "9"
+		(exclude_from_sim no)
+		(at 170.18 149.86 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+			)
+			(justify left bottom)
+		)
+		(uuid "217b9d9f-1761-4385-b47f-177d7074dc8f")
+	)
+	(text "AOP_PWR"
+		(exclude_from_sim no)
+		(at 185.42 124.46 0)
+		(effects
+			(font
+				(size 2.032 2.032)
+			)
+			(justify left bottom)
+		)
+		(uuid "2637e958-a406-4455-970a-259ed82dd17e")
+	)
+	(text "6"
+		(exclude_from_sim no)
+		(at 170.18 134.62 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+			)
+			(justify left bottom)
+		)
+		(uuid "2c78696b-b25b-4e47-8146-e436a420e274")
+	)
+	(text "PMIC"
+		(exclude_from_sim no)
+		(at 185.42 129.54 0)
+		(effects
+			(font
+				(size 2.032 2.032)
+			)
+			(justify left bottom)
+		)
+		(uuid "2d2db52c-5f9e-4ac4-8557-d3e3f50264c5")
+	)
+	(text "4"
+		(exclude_from_sim no)
+		(at 170.18 124.46 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+			)
+			(justify left bottom)
+		)
+		(uuid "2fd8d0b7-00b4-4301-9f1c-5ea04cfda05f")
+	)
+	(text "BREAKAWAY_SECTION5"
+		(exclude_from_sim no)
+		(at 185.42 160.02 0)
+		(effects
+			(font
+				(size 2.032 2.032)
+			)
+			(justify left bottom)
+		)
+		(uuid "48ff6191-d82c-47f6-8311-c22680869a43")
+	)
+	(text "SHEET NO."
+		(exclude_from_sim no)
+		(at 162.56 96.52 0)
+		(effects
+			(font
+				(size 2.032 2.032)
+			)
+			(justify left bottom)
+		)
+		(uuid "593680d6-b322-42c5-8719-aa786aceffa9")
+	)
+	(text "BLOCK DIAGRAM"
+		(exclude_from_sim no)
+		(at 185.42 109.22 0)
+		(effects
+			(font
+				(size 2.032 2.032)
+			)
+			(justify left bottom)
+		)
+		(uuid "5c4acd74-824d-4530-88ce-975a1a035232")
+	)
+	(text "AOP_IO"
+		(exclude_from_sim no)
+		(at 185.42 119.38 0)
+		(effects
+			(font
+				(size 2.032 2.032)
+			)
+			(justify left bottom)
+		)
+		(uuid "62da9dfc-4711-4f85-90c7-1465c4b71884")
+	)
+	(text "1"
+		(exclude_from_sim no)
+		(at 170.18 109.22 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+			)
+			(justify left bottom)
+		)
+		(uuid "6ef42328-8911-4385-bfd5-6280d007a7c4")
+	)
+	(text "BREAKAWAY_SECTION4"
+		(exclude_from_sim no)
+		(at 185.42 154.94 0)
+		(effects
+			(font
+				(size 2.032 2.032)
+			)
+			(justify left bottom)
+		)
+		(uuid "710a0d2b-5812-4231-bb84-cfafce160b4b")
+	)
+	(text "BREAKAWAY_SECTION2"
+		(exclude_from_sim no)
+		(at 185.42 144.78 0)
+		(effects
+			(font
+				(size 2.032 2.032)
+			)
+			(justify left bottom)
+		)
+		(uuid "7f0b426f-2fd4-4a32-ab94-81369e232970")
+	)
+	(text "SHEET NAME"
+		(exclude_from_sim no)
+		(at 185.42 96.52 0)
+		(effects
+			(font
+				(size 2.032 2.032)
+			)
+			(justify left bottom)
+		)
+		(uuid "83375669-48b6-4af6-9a30-3eb5281d8e7c")
+	)
+	(text "11"
+		(exclude_from_sim no)
+		(at 170.18 160.02 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+			)
+			(justify left bottom)
+		)
+		(uuid "8d9b5b41-b5ce-4f54-98c6-50bfb0460637")
+	)
+	(text "BREAKAWAY_SECTION3"
+		(exclude_from_sim no)
+		(at 185.42 149.86 0)
+		(effects
+			(font
+				(size 2.032 2.032)
+			)
+			(justify left bottom)
+		)
+		(uuid "9b1a7f59-5e3b-4048-a116-f5f789311ccc")
+	)
+	(text "8"
+		(exclude_from_sim no)
+		(at 170.18 144.78 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+			)
+			(justify left bottom)
+		)
+		(uuid "9c097f67-f74a-4099-b504-da3313efb324")
+	)
+	(text "BREAKAWAY 60PIN HD CONNECTOR"
+		(exclude_from_sim no)
+		(at 185.42 139.7 0)
+		(effects
+			(font
+				(size 2.032 2.032)
+			)
+			(justify left bottom)
+		)
+		(uuid "a474caef-faf0-4394-8a5d-2e296f70cdb8")
+	)
+	(text "2"
+		(exclude_from_sim no)
+		(at 170.18 114.3 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+			)
+			(justify left bottom)
+		)
+		(uuid "b10e5a37-1450-4cc0-9cc5-3a032806a9c7")
+	)
+	(text "HARDWARE"
+		(exclude_from_sim no)
+		(at 185.42 165.1 0)
+		(effects
+			(font
+				(size 2.032 2.032)
+			)
+			(justify left bottom)
+		)
+		(uuid "b71cf3ea-1ed6-4369-b197-e39d51d3ed54")
+	)
+	(text "10"
+		(exclude_from_sim no)
+		(at 170.18 154.94 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+			)
+			(justify left bottom)
+		)
+		(uuid "ba9e48ef-e379-4869-91e3-4698b22081db")
+	)
+	(text "TABLE OF CONTENTS"
+		(exclude_from_sim no)
+		(at 185.42 114.3 0)
+		(effects
+			(font
+				(size 2.032 2.032)
+			)
+			(justify left bottom)
+		)
+		(uuid "c9daa39f-acbe-4df2-b3a2-5bbe2248c612")
+	)
+	(text "QSPI FLASH & USB_TO_UART"
+		(exclude_from_sim no)
+		(at 185.42 134.62 0)
+		(effects
+			(font
+				(size 2.032 2.032)
+			)
+			(justify left bottom)
+		)
+		(uuid "ed79c24f-3f8f-431c-8805-1f46e81af864")
+	)
+	(text "3"
+		(exclude_from_sim no)
+		(at 170.18 119.38 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+			)
+			(justify left bottom)
+		)
+		(uuid "f240a92a-7fe6-41fc-9f90-e56ccb490f66")
+	)
+	(text "5"
+		(exclude_from_sim no)
+		(at 170.18 129.54 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+			)
+			(justify left bottom)
+		)
+		(uuid "fae4b769-c138-4194-8c37-5b83da616789")
+	)
+	(text_box "Texas Instruments and/or its licensors do not warrant the accuracy or completeness of this specification or any information contained therein. Texas Instruments and/or its licensors do not warrant that this design will meet the specifications, will be suitable for your application or fit for any particular purpose, or will operate in an implementation. Texas Instruments and/or its licensors do not warrant that the design is production worthy. You should completely validate and test your design implementation to confirm the system functionality for your application."
+		(exclude_from_sim no)
+		(at 82.296 245.364 0)
+		(size 187.96 7.62)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width -0.0001)
+			(type default)
+			(color 0 0 0 1)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "493c1cc8-ca90-4866-a769-f995bd56c6d8")
+	)
+	(polyline
+		(pts
+			(xy 160.02 104.14) (xy 256.54 104.14)
+		)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 0 0 0 1)
+		)
+		(uuid "13dff3b3-5545-4a2a-b123-75a55d0db436")
+	)
+	(polyline
+		(pts
+			(xy 160.02 149.86) (xy 256.54 149.86)
+		)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 0 0 0 1)
+		)
+		(uuid "1a5b7eff-c633-463a-81a2-77e647908398")
+	)
+	(polyline
+		(pts
+			(xy 160.02 134.62) (xy 256.54 134.62)
+		)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 0 0 0 1)
+		)
+		(uuid "34ddb1bf-5687-492b-9830-165fbbe0b836")
+	)
+	(polyline
+		(pts
+			(xy 160.02 124.46) (xy 256.54 124.46)
+		)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 0 0 0 1)
+		)
+		(uuid "3764fe17-fe88-44c0-af88-2b50e0164b39")
+	)
+	(polyline
+		(pts
+			(xy 160.02 114.3) (xy 256.54 114.3)
+		)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 0 0 0 1)
+		)
+		(uuid "4828e4b0-0d9e-4d28-a596-ed6be5fea726")
+	)
+	(polyline
+		(pts
+			(xy 160.02 144.78) (xy 256.54 144.78)
+		)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 0 0 0 1)
+		)
+		(uuid "4e453993-ada1-4912-8012-d03585ebe30d")
+	)
+	(polyline
+		(pts
+			(xy 160.02 165.1) (xy 256.54 165.1)
+		)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 0 0 0 1)
+		)
+		(uuid "56b78633-5dc3-43d0-b346-7d7b1c68a4c9")
+	)
+	(polyline
+		(pts
+			(xy 160.02 86.36) (xy 160.02 165.1)
+		)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 0 0 0 1)
+		)
+		(uuid "5b03bf84-9d70-4dea-93e9-e572d3ca453f")
+	)
+	(polyline
+		(pts
+			(xy 160.02 139.7) (xy 256.54 139.7)
+		)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 0 0 0 1)
+		)
+		(uuid "6c937fac-0c17-48f6-ab0c-479ec87e1d65")
+	)
+	(polyline
+		(pts
+			(xy 182.88 86.36) (xy 182.88 165.1)
+		)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 0 0 0 1)
+		)
+		(uuid "74262f11-8833-4a3b-8c6b-287cfa80b6d7")
+	)
+	(polyline
+		(pts
+			(xy 160.02 154.94) (xy 256.54 154.94)
+		)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 0 0 0 1)
+		)
+		(uuid "82df79a9-dc86-4d78-8932-912862783d4d")
+	)
+	(polyline
+		(pts
+			(xy 256.54 165.1) (xy 256.54 86.36)
+		)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 0 0 0 1)
+		)
+		(uuid "89bab99b-ebc7-4fc5-b482-24aba91f0ce8")
+	)
+	(polyline
+		(pts
+			(xy 160.02 119.38) (xy 256.54 119.38)
+		)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 0 0 0 1)
+		)
+		(uuid "a27d8b15-3a85-4e7e-9781-c7c8e5ce12de")
+	)
+	(polyline
+		(pts
+			(xy 160.02 160.02) (xy 256.54 160.02)
+		)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 0 0 0 1)
+		)
+		(uuid "a6a533e3-04d8-4694-8bd1-4effb7149fa1")
+	)
+	(polyline
+		(pts
+			(xy 160.02 129.54) (xy 256.54 129.54)
+		)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 0 0 0 1)
+		)
+		(uuid "b58c5aca-d203-46ed-aa98-b0022af45218")
+	)
+	(polyline
+		(pts
+			(xy 104.14 266.7) (xy 104.14 274.32)
+		)
+		(stroke
+			(width 0.0254)
+			(type solid)
+			(color 0 0 0 1)
+		)
+		(uuid "c66993aa-0ddd-48b8-abd7-c2cbb954ab30")
+	)
+	(polyline
+		(pts
+			(xy 160.02 109.22) (xy 256.54 109.22)
+		)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 0 0 0 1)
+		)
+		(uuid "ce520dfd-8ccd-4d7d-9448-06436cb69b36")
+	)
+	(polyline
+		(pts
+			(xy 256.54 86.36) (xy 160.02 86.36)
+		)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 0 0 0 1)
+		)
+		(uuid "fefb285f-46c9-48e7-af24-3e051331ed6b")
+	)
+)

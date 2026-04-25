@@ -1,0 +1,12 @@
+      0 [main] sh 19276 sync_with_child: child 22508(0x250) died before initialization with status code 0xC0000142
+     54 [main] sh 19276 sync_with_child: *** child state waiting for longjmp
+C:/Users/umkih/AppData/Local/Temp/make21024-1.sh: fork: Resource temporarily unavailable
+gmake[1]: *** [BIOS.obj] Error 128
+gmake: *** [C:/Users/umkih/radar_60ghz_awr6843/config/radar_configPkg/package/cfg/radar_mss_per4ft.src/sysbios/sysbios.aer4ft] Error 2
+error: xdc.cfg.SourceDir: "C:/ti/xdctools_3_50_08_24_core/packages/xdc/cfg/SourceDir.xs", line 209: xdc.cfg.SourceDir : Build of generated source libraries failed: exit status = 2:
+
+js: "C:/ti/xdctools_3_50_08_24_core/packages/xdc/cfg/Main.xs", line 160: Error: Configuration failed!
+gmake.exe: *** [package/cfg/radar_mss_per4ft.xdl] Error 1
+gmake.exe: *** Deleting file `package/cfg/radar_mss_per4ft.xdl'
+gmake.exe: *** [package/cfg/radar_mss_per4ft.xdl] Deleting file `package/cfg/radar_mss_per4ft.h'
+gmake.exe: *** [package/cfg/radar_mss_per4ft.xdl] Deleting file `package/cfg/radar_mss_per4ft.c'

@@ -1,0 +1,23 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "radar_60ghz_awr6843",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "radar_60ghz_awr6843",
+                "resourceId": "/radar_60ghz_awr6843"
+            }
+        },
+        {
+            "name": "radar_60ghz_awr6843_dss_new",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "radar_60ghz_awr6843_dss_new",
+                "resourceId": "/radar_60ghz_awr6843_dss_new"
+            }
+        }
+    ]
+}
